@@ -1,0 +1,41 @@
+@font-face{font-family:LM;src:url(lmroman10-regular.otf)}
+@font-face{font-family:LM;font-weight:700;src:url(lmroman10-bold.otf)}
+@font-face{font-family:LM;font-style:italic;src:url(lmroman10-italic.otf)}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:#101828;color:#e5e7eb;font:16px system-ui,sans-serif}
+header,footer{background:#1e2939;text-align:center}
+header{font-size:24px;font-weight:700;padding:15px}
+footer{font-size:14px;padding:9px}
+a{color:#51a2ff;text-decoration:none}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px}
+.panel{background:#1e2939;border-radius:8px;padding:16px;display:flex;flex-direction:column;min-height:0;min-width:0}
+h1{margin:8px}
+#editor,#view{flex:1;overflow:auto;min-height:0}
+#editor{padding:8px}
+h2{font-size:22px;display:flex;justify-content:space-between}
+label{display:block;margin-bottom:10px}
+input,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;font:14px system-ui,sans-serif;color:inherit;background:#1e2939;border:1px solid #364153;border-radius:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.entry{border-bottom:1px solid #364153;padding:8px 0}
+button{font:inherit;color:#fff;background:none;border:0;cursor:pointer}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.actions button{padding:10px;border-radius:6px;background:#155dfc}
+.actions #reset{background:#bb4d00}
+#paper{width:210mm;min-height:297mm;margin:auto;padding:9mm;background:#fff;color:#000;font:10.5pt/1.35 LM,"Latin Modern Roman",serif}
+#paper .head{display:flex;justify-content:space-between;align-items:end;gap:16px;border-bottom:1.5px solid #000;padding-bottom:5px}
+#paper .name{font-size:19pt;font-weight:700}
+#paper .contact{text-align:right}
+#paper a{color:inherit}
+#paper h3{font-size:12.5pt;background:#d3d3d3;margin:8px 0;padding:2px 6px}
+table{width:100%;border-collapse:collapse;text-align:center}
+td,th{border:1px solid #000;padding:1px 5px}
+#paper ul{margin:0;padding-left:18px}
+.row{display:flex;justify-content:space-between;gap:12px}
+@media (max-width:900px){body{height:auto}main{grid-template-columns:1fr}.panel{height:80vh}}
+@page{size:A4;margin:9mm}
+@media print{
+ header,footer,.panel:first-child{display:none}
+ body,main,.panel,#view{display:block;height:auto;overflow:visible;padding:0;background:#fff}
+ #paper{zoom:1!important;width:auto;min-height:0;padding:0}
+ #paper h3{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
